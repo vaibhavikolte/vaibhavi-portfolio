@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0d12">
+<title>Vaibhavi Kolte | Data Analyst Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #08090D;
+  --surface: #121722;
+  --surface2: #1A2230;
+  --lime: #007FFF;
+  --coral: #FF2E93;
+  --text: #FFFFFF;
+  --muted: #A7B0C0;
+  --border: #303B4D;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #070812;
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+  isolation: isolate;
+}
+
+/* DARK CINEMATIC ANIMATED BACKGROUND */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 58vw;
+  height: 58vw;
+  min-width: 420px;
+  min-height: 420px;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: .20;
+  pointer-events: none;
+  z-index: -1;
+  animation: ambientDrift 19s ease-in-out infinite alternate;
+}
+
+body::before {
+  top: -22%;
+  left: -20%;
+  background: radial-gradient(circle, #254cff 0%, #7138bd 38%, transparent 70%);
+}
+
+body::after {
+  right: -22%;
+  bottom: -28%;
+  background: radial-gradient(circle, #e52b91 0%, #4a35bd 38%, transparent 70%);
+  animation-delay: -8s;
+  animation-duration: 23s;
+}
+
+@keyframes ambientDrift {
+  0% { transform: translate3d(0,0,0) scale(.9); }
+  50% { transform: translate3d(9vw,7vh,0) scale(1.12); }
+  100% { transform: translate3d(-5vw,12vh,0) scale(1); }
+}
+
+.ambient-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .16;
+  background-image: radial-gradient(rgba(170,190,255,.55) .7px, transparent .7px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+a { color: inherit; }
+
+.container {
+  width: min(1150px, 90%);
+  margin: auto;
+}
+
+::selection {
+  background: var(--lime);
+  color: #111;
+}
+
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(7,8,18,.72);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.nav-wrap {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.logo span { color: var(--lime); }
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  transition: .3s;
+}
+
+nav a:hover { color: var(--lime); }
+
+.nav-status {
+  color: var(--lime);
+  border: 1px solid #174B78;
+  background: #1b2516;
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+/* HERO SECTION */
+
+.hero {
+  min-height: 720px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 85px 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 35%, rgba(70,92,255,.16), transparent 42%),
+    radial-gradient(ellipse at 10% 90%, rgba(229,43,145,.10), transparent 38%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 45px 45px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+  pointer-events: none;
+}
+
+.hero-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--lime);
+  border: 1px solid #174B78;
+  background: rgba(0,127,255,.08);
+  border-radius: 30px;
+  padding: 8px 14px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 12px var(--lime);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .35; transform: scale(.7); }
+}
+
+.hero-kicker {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(54px, 7.5vw, 92px);
+  line-height: .99;
+  letter-spacing: -5px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.hero h1 .first-name {
+  display: block;
+  color: var(--text);
+}
+
+.hero h1 .last-name {
+  display: block;
+  color: var(--lime);
+}
+
+.hero-description {
+  color: var(--muted);
+  max-width: 520px;
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.btn-primary {
+  background: var(--lime);
+  color: white;
+  box-shadow: 0 0 22px rgba(0,127,255,.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 30px rgba(0,127,255,.45);
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: white;
+}
+
+.btn-outline:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+  transform: translateY(-3px);
+}
+/* HERO DASHBOARD */
+
+.hero-visual {
+  position: relative;
+  padding: 25px;
+}
+
+.dashboard {
+  position: relative;
+  background: rgba(18,23,34,.78);
+  border: 1px solid rgba(125,160,255,.20);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 25px 80px rgba(0,0,0,.4);
+  animation: floatDashboard 6s ease-in-out infinite;
+}
+
+@keyframes floatDashboard {
+  50% { transform: translateY(-12px); }
+}
+
+.dashboard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.dashboard-top h3 {
+  font-size: 13px;
+}
+
+.live-label {
+  color: #38D99A;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.metric {
+  padding: 17px;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 12px;
+}
+
+.metric span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.metric strong {
+  display: block;
+  font-family: 'Space Grotesk';
+  font-size: 23px;
+  margin-top: 5px;
+  color: var(--lime);
+}
+
+.chart {
+  height: 125px;
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  padding: 15px 5px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.chart-bar {
+  flex: 1;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(to top, #2359df, #38bdf8);
+  animation: growBar 2s ease-out both;
+}
+
+@keyframes growBar {
+  from { height: 0; }
+}
+
+.dashboard-note {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 15px;
+}
+
+/* SECTION COMMON */
+
+section {
+  padding: 100px 0;
+  position: relative;
+}
+
+.section-tag {
+  color: var(--lime);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.section-heading {
+  font-family: 'Space Grotesk';
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.15;
+  margin-bottom: 17px;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 600px;
+  margin-bottom: 40px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.about-text p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.about-cards {
+  display: grid;
+  gap: 14px;
+}
+
+.about-card {
+  padding: 20px;
+  border-radius: 13px;
+  background: rgba(18,23,34,.75);
+  border: 1px solid var(--border);
+  transition: .3s;
+}
+
+.about-card:hover {
+  border-color: var(--lime);
+  transform: translateX(5px);
+}
+
+.about-card h3 {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.about-card p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0;
+}
+
+/* SKILLS */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.skill-card {
+  background: rgba(18,23,34,.75);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 25px;
+  transition: .35s;
+}
+
+.skill-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--lime);
+  box-shadow: 0 15px 35px rgba(0,127,255,.10);
+}
+
+.skill-icon {
+  font-size: 26px;
+  color: var(--lime);
+  margin-bottom: 15px;
+}
+
+.skill-card h3 {
+  font-family: 'Space Grotesk';
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.skill-card p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+.skill-category {
+  color: var(--coral);
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* PROJECTS */
+
+.projects-section {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(30,35,70,.12),
+    transparent
+  );
+}
+
+.project-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.filter-btn {
+  border: 1px solid var(--border);
+  background: rgba(18,23,34,.7);
+  color: var(--muted);
+  padding: 9px 17px;
+  border-radius: 30px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: white;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.project-card {
+  background: rgba(18,23,34,.83);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  overflow: hidden;
+  transition: .35s;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--lime);
+  box-shadow: 0 18px 45px rgba(0,127,255,.10);
+}
+
+.project-cover {
+  min-height: 175px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(0,127,255,.25), transparent 40%),
+    linear-gradient(135deg, #111a32, #171326);
+}
+
+.project-number {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--lime);
+}
+
+.project-symbol {
+  font-family: 'Space Grotesk';
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.project-type {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.project-content {
+  padding: 24px;
+}
+
+.project-content h3 {
+  font-family: 'Space Grotesk';
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.project-content p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 17px;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.tech-tags span {
+  font-size: 9px;
+  color: #d8e7ff;
+  padding: 6px 10px;
+  background: rgba(56,189,248,.08);
+  border: 1px solid rgba(56,189,248,.18);
+  border-radius: 5px;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-links a {
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 10px 15px;
+  border-radius: 6px;
+  transition: .3s;
+}
+
+.demo-link {
+  background: var(--lime);
+  color: white;
+}
+
+.github-link {
+  border: 1px solid var(--border);
+  color: white;
+}
+
+.project-links a:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.2);
+}
+
+/* RESPONSIVE PROJECT CARDS */
+
+@media(max-width: 850px) {
+  .hero-layout,
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    max-width: 550px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .projects-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+
+  section {
+    padding: 70px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+<!-- HERO SECTION -->
+<div class="ambient-grid"></div>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="#home" class="logo"><span>VK</span>.</a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <span class="nav-status">OPEN TO WORK</span>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-layout">
+
+    <div>
+      <div class="availability">
+        <span class="pulse-dot"></span>
+        OPEN TO DATA ANALYTICS OPPORTUNITIES
+      </div>
+
+      <p class="hero-kicker">HELLO, I'M</p>
+
+      <h1>
+        <span class="first-name">VAIBHAVI</span>
+        <span class="last-name">KOLTE.</span>
+      </h1>
+
+      <h2 style="color:var(--coral);font-size:19px;margin-bottom:15px;">
+        Data Analyst
+      </h2>
+
+      <p class="hero-description">
+        I transform raw data into meaningful insights.
+        Passionate about Data Analytics, Business Intelligence,
+        Python and building practical data-driven solutions.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">Explore My Projects ↗</a>
+        <a href="#contact" class="btn btn-outline">Let's Connect</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="dashboard">
+        <div class="dashboard-top">
+          <h3>MY ANALYTICS WORLD</h3>
+          <span class="live-label">● LIVE VIEW</span>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric">
+            <span>DATA ANALYSIS</span>
+            <strong>01</strong>
+          </div>
+          <div class="metric">
+            <span>DATA VISUALIZATION</span>
+            <strong>02</strong>
+          </div>
+          <div class="metric">
+            <span>DATA CLEANING</span>
+            <strong>03</strong>
+          </div>
+          <div class="metric">
+            <span>BUSINESS INSIGHTS</span>
+            <strong>04</strong>
+          </div>
+        </div>
+
+        <div class="chart">
+          <div class="chart-bar" style="height:45%"></div>
+          <div class="chart-bar" style="height:70%"></div>
+          <div class="chart-bar" style="height:55%"></div>
+          <div class="chart-bar" style="height:90%"></div>
+          <div class="chart-bar" style="height:65%"></div>
+          <div class="chart-bar" style="height:100%"></div>
+          <div class="chart-bar" style="height:80%"></div>
+        </div>
+
+        <p class="dashboard-note">✳ DATA DRIVEN THINKING</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+
+    <div class="about-text">
+      <p class="section-tag">ABOUT ME</p>
+      <h2 class="section-heading">Turning Data Into Insights</h2>
+
+      <p>
+        I am an aspiring Data Analyst passionate about transforming
+        raw data into meaningful insights and business intelligence.
+      </p>
+
+      <p>
+        I enjoy working with data, identifying patterns, creating
+        interactive dashboards, and solving real-world analytical problems.
+      </p>
+
+      <p>
+        My learning journey includes Excel, SQL, Power BI, Python,
+        data cleaning, data visualization, and analytical thinking.
+      </p>
+
+      <p>
+        I continuously work on practical projects to improve my
+        technical knowledge and problem-solving skills.
+      </p>
+    </div>
+
+    <div class="about-cards">
+      <div class="about-card">
+        <h3>01 · Data Analysis</h3>
+        <p>Exploring data and finding meaningful insights.</p>
+      </div>
+
+      <div class="about-card">
+        <h3>02 · Business Intelligence</h3>
+        <p>Building interactive dashboards and reports.</p>
+      </div>
+
+      <div class="about-card">
+        <h3>03 · Problem Solving</h3>
+        <p>Using analytical thinking to solve data problems.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-tag">MY EXPERTISE</p>
+    <h2 class="section-heading">Technical Skills</h2>
+
+    <p class="section-subtitle">
+      Tools and technologies I use for data analysis,
+      business intelligence, and data-driven projects.
+    </p>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-icon">▦</div>
+        <h3>Microsoft Excel</h3>
+        <p>Data Cleaning · Formulas · Pivot Tables · Charts</p>
+        <span class="skill-category">Data Analysis</span>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">⌘</div>
+        <h3>SQL / MySQL</h3>
+        <p>Queries · Joins · Subqueries · Aggregations</p>
+        <span class="skill-category">Database</span>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">▥</div>
+        <h3>Power BI</h3>
+        <p>Dashboards · DAX · Power Query · Data Modeling</p>
+        <span class="skill-category">Business Intelligence</span>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">⌁</div>
+        <h3>Python</h3>
+        <p>Pandas · NumPy · Scikit-learn · Streamlit · Matplotlib</p>
+        <span class="skill-category">Programming</span>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">◈</div>
+        <h3>Data Preparation</h3>
+        <p>Data Cleaning · Missing Values · Data Transformation</p>
+        <span class="skill-category">Data Processing</span>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">◉</div>
+        <h3>Data Visualization</h3>
+        <p>Charts · Reports · KPI Analysis · Insights</p>
+        <span class="skill-category">Visualization</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-section" id="projects">
+  <div class="container">
+
+    <p class="section-tag">MY WORK</p>
+    <h2 class="section-heading">Featured Projects</h2>
+
+    <p class="section-subtitle">
+      Practical projects demonstrating my skills in data analysis,
+      data processing, AI-powered applications, and business intelligence.
+    </p>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 1: NEXORA -->
+      <article class="project-card">
+        <div class="project-cover">
+          <span class="project-number">PROJECT 01</span>
+          <div class="project-symbol">NEXORA</div>
+          <span class="project-type">PYTHON · STREAMLIT</span>
+        </div>
+
+        <div class="project-content">
+          <h3>NEXORA – Data Intelligence Stream</h3>
+
+          <p>
+            An interactive data intelligence application that allows
+            users to upload datasets, clean and process data, generate
+            quality reports, perform sales analysis, and explore
+            basic sales forecasting.
+          </p>
+
+          <div class="tech-tags">
+            <span>Python</span>
+            <span>Pandas</span>
+            <span>Streamlit</span>
+            <span>SQLite</span>
+            <span>Scikit-learn</span>
+          </div>
+
+          <div class="project-links">
+            <a class="demo-link"
+               href="https://nexora-data-intelligence-stream-jvfx2yz3wdhjhpygknwz7l.streamlit.app/"
+               target="_blank" rel="noopener noreferrer">
+              Live Demo ↗
+            </a>
+
+            <a class="github-link"
+               href="https://github.com/vaibhavikolte/NEXORA-Data-Intelligence-Stream"
+               target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 2: APPLE -->
+      <article class="project-card">
+        <div class="project-cover">
+          <span class="project-number">PROJECT 02</span>
+          <div class="project-symbol">APPLE</div>
+          <span class="project-type">POWER BI · DATA ANALYTICS</span>
+        </div>
+
+        <div class="project-content">
+          <h3>Apple Greenhouse Gas Emissions Analysis</h3>
+
+          <p>
+            An interactive Power BI dashboard analyzing Apple's
+            greenhouse gas emissions, emission sources, product
+            carbon footprint, and sustainability trends.
+          </p>
+
+          <div class="tech-tags">
+            <span>Power BI</span>
+            <span>Power Query</span>
+            <span>DAX</span>
+            <span>Data Modeling</span>
+            <span>Visualization</span>
+          </div>
+
+          <div class="project-links">
+            <a class="github-link"
+               href="https://github.com/vaibhavikolte"
+               target="_blank" rel="noopener noreferrer">
+              GitHub Profile ↗
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 3: CAREERIQ AI -->
+      <article class="project-card">
+        <div class="project-cover">
+          <span class="project-number">PROJECT 03</span>
+          <div class="project-symbol">CAREERIQ AI</div>
+          <span class="project-type">PYTHON · AI · STREAMLIT</span>
+        </div>
+
+        <div class="project-content">
+          <h3>CAREERIQ AI – AI Career Platform</h3>
+
+          <p>
+            An AI-powered career platform featuring resume analysis,
+            ATS job matching, career guidance, interview simulation,
+            resume building, and career analytics.
+          </p>
+
+          <div class="tech-tags">
+            <span>Python</span>
+            <span>Streamlit</span>
+            <span>Gemini API</span>
+            <span>SQLite</span>
+            <span>AI Integration</span>
+          </div>
+
+          <div class="project-links">
+            <a class="demo-link"
+               href="https://careeriq-ai-n2ksnocxvpzrd5mhbhrhhw.streamlit.app/"
+               target="_blank" rel="noopener noreferrer">
+              Live Demo ↗
+            </a>
+
+            <a class="github-link"
+               href="https://github.com/vaibhavikolte/CAREERIQ-AI"
+               target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="container">
+
+    <p class="section-tag">LEARNING & DEVELOPMENT</p>
+    <h2 class="section-heading">Certifications & Learning</h2>
+
+    <p class="section-subtitle">
+      Certifications reflecting my commitment to continuous learning
+      and professional development.
+    </p>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-icon">✦</div>
+        <span class="skill-category">DATA ANALYTICS</span>
+        <h3>Data Analytics Course</h3>
+        <p>Fortune Cloud Technology</p>
+        <p>Training in data analytics concepts and tools.</p>
+        <span style="color:#38D99A;font-size:11px;">
+          ✓ Certificate Earned
+        </span>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">✧</div>
+        <span class="skill-category">JOB SIMULATION</span>
+        <h3>Data Analytics Job Simulation</h3>
+        <p>Deloitte</p>
+        <p>Practical job simulation experience focused on
+          data analytics tasks.</p>
+        <span style="color:#38D99A;font-size:11px;">
+          ✓ Certificate Earned
+        </span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+
+    <p class="section-tag">GET IN TOUCH</p>
+    <h2 class="section-heading">Let's Connect & Collaborate</h2>
+
+    <p class="section-subtitle">
+      I am open to entry-level Data Analyst opportunities,
+      internships, and professional connections.
+      Feel free to reach out.
+    </p>
+
+    <div class="about-card" style="max-width:650px;">
+
+      <h3 style="font-size:20px;margin-bottom:12px;">
+        Have an opportunity or project in mind?
+      </h3>
+
+      <p style="margin-bottom:22px;">
+        Let's connect and explore how data can create meaningful impact.
+      </p>
+
+      <div class="project-links">
+
+        <a class="demo-link"
+           href="mailto:vaibhavikolte8530@gmail.com">
+          Email Me ↗
+        </a>
+
+        <a class="github-link"
+           href="https://www.linkedin.com/in/vaibhavi-kolte-0824a0420/"
+           target="_blank" rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+
+        <a class="github-link"
+           href="https://github.com/vaibhavikolte"
+           target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+
+      </div>
+
+      <p style="margin-top:22px;color:var(--lime);font-size:12px;">
+        vaibhavikolte8530@gmail.com
+      </p>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer style="
+  border-top:1px solid var(--border);
+  padding:30px 0;
+  background:rgba(7,8,18,.7);
+">
+
+  <div class="container"
+       style="display:flex;justify-content:space-between;
+       align-items:center;gap:20px;flex-wrap:wrap;">
+
+    <div>
+      <h3 style="font-family:'Space Grotesk';font-size:19px;">
+        VAIBHAVI KOLTE
+      </h3>
+
+      <p style="color:var(--muted);font-size:11px;">
+        Data Analyst | Turning Data Into Meaningful Insights
+      </p>
+    </div>
+
+    <div style="display:flex;gap:18px;flex-wrap:wrap;">
+      <a href="#about" style="font-size:11px;text-decoration:none;color:var(--muted);">About</a>
+      <a href="#skills" style="font-size:11px;text-decoration:none;color:var(--muted);">Skills</a>
+      <a href="#projects" style="font-size:11px;text-decoration:none;color:var(--muted);">Projects</a>
+      <a href="#certificates" style="font-size:11px;text-decoration:none;color:var(--muted);">Certificates</a>
+      <a href="#contact" style="font-size:11px;text-decoration:none;color:var(--muted);">Contact</a>
+    </div>
+
+  </div>
+
+  <div class="container"
+       style="margin-top:22px;border-top:1px solid var(--border);
+       padding-top:18px;text-align:center;">
+
+    <p style="font-size:10px;color:var(--muted);">
+      © 2026 Vaibhavi Kolte. All Rights Reserved.
+    </p>
+
+  </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// Smooth scrolling for navigation
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', function(event) {
+    const target = document.querySelector(this.getAttribute('href'));
+
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  });
+});
+
+// Scroll reveal animation
+const revealElements = document.querySelectorAll(
+  '.skill-card, .project-card, .about-card'
+);
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+revealElements.forEach(element => {
+  element.style.opacity = '0';
+  element.style.transform = 'translateY(25px)';
+  element.style.transition = 'opacity .7s ease, transform .7s ease';
+  revealObserver.observe(element);
+});
+
+</script>
+
+</body>
+</html>
